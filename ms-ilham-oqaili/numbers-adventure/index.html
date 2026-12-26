@@ -920,6 +920,14 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
 
 @keyframes tileTurn{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(90deg) scale(.94)}55%{transform:rotateY(-90deg) scale(.94)}100%{transform:rotateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.flip-tile{animation:none!important}}
+
+/* Home staff layout */
+.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.staff-grid .staff-box{min-width:0;justify-content:center;text-align:center;gap:6px;padding:8px 5px}
+.staff-grid .staff-box:first-child{grid-column:1/-1}
+.staff-grid .staff-box:not(:first-child) .staff-icon{width:26px;height:26px}
+.staff-grid .staff-box:not(:first-child) .staff-name{font-size:clamp(12px,3.6vw,15px)}
+.input-label,.name-input{text-align:center}
 </style>
 </head>
 <body>
@@ -986,7 +994,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
           </div>
 
           <form class="start-form" id="startForm">
-            <label class="input-label" for="studentName">اسم الطالب أو الطالبة</label>
+            <label class="input-label" for="studentName">اسم الطالب/ة</label>
             <input
               id="studentName"
               class="name-input"
@@ -1713,7 +1721,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         e.preventDefault();
         const val = document.getElementById('studentName').value.trim();
         if (!val) {
-          document.getElementById('nameError').textContent = 'يرجى إدخال اسم الطالب أو الطالبة.';
+          document.getElementById('nameError').textContent = 'يرجى إدخال اسم الطالب/ة.';
           return;
         }
         document.getElementById('nameError').textContent = '';
