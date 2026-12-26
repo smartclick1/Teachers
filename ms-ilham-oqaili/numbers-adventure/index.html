@@ -933,6 +933,8 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
 .numbers-strip,.train-row,.order-slots,.order-bank{direction:rtl}
 .math-ltr.sequence-rtl{direction:rtl;flex-direction:row;gap:clamp(12px,3vw,24px)}
 .sequence-rtl span{direction:ltr;unicode-bidi:isolate}
+
+#percent,#percentVal{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -1070,7 +1072,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
             <div class="stat-lbl">الدرجة</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="percentVal">٠٪</div>
+            <div class="stat-val" id="percentVal">٪٠</div>
             <div class="stat-lbl">نسبة الإتقان</div>
           </div>
           <div class="stat-box">
@@ -1098,6 +1100,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
   </div>
 
   <script>
+const arPercent = value => '\u200e٪\u200e' + arNum(value) + '\u200e';
 const arNum = value => String(value).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]).replace(/%/g,'٪');
 
     (function () {
@@ -1647,10 +1650,10 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         line(335,433,865,433,'#DBCEAC',1.6);
         label('لإتمام اختبار «مغامرة مع الأرقام»',600,475,34,400,ink,1000);
         label('المستوى الثاني فصل براعم الطفولة',600,521,29,400,muted,900);
-        const today=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
-        [{x:920,title:'الدرجة',value:score+' / 15'},{x:600,title:'نسبة الإتقان',value:percent+'%'},{x:280,title:'التاريخ',value:today}].forEach(m=>{
+        const today=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
+        [{x:920,title:'الدرجة',value:score+' / 15'},{x:600,title:'نسبة الإتقان',value:arPercent(percent)},{x:280,title:'التاريخ',value:today}].forEach(m=>{
           label(m.title,m.x,577,26,400,muted,275);
-          label(arNum(m.value),m.x,620,32,400,ink,275,'ltr');
+          label(arNum(m.value),m.x,620,32,400,ink,275,m.title==='التاريخ'?'rtl':'ltr');
         });
         line(90,666,1110,666,'#D9E4E8',1.5);
         [{x:920,role:'معلمة الفصل',name:'إلهام عقيلي'},{x:600,role:'مديرة الروضة',name:'فاطمة عقيلي'},{x:280,role:'وكيلة الروضة',name:'آمنه مساوى'}].forEach(p=>{
@@ -1688,7 +1691,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         const percent = Math.round((correctCount / total) * 100);
         document.getElementById('resultStudentName').textContent = 'الطفل/ة: ' + state.studentName;
         document.getElementById('scoreVal').textContent = arNum(correctCount + ' / ' + total);
-        document.getElementById('percentVal').textContent = arNum(percent + '%');
+        document.getElementById('percentVal').textContent = arPercent(percent);
         document.getElementById('correctVal').textContent = arNum(correctCount);
         document.getElementById('wrongVal').textContent = arNum(total - correctCount);
 
