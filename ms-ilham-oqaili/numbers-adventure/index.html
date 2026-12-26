@@ -948,7 +948,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
             <div>الروضة الأولى والثانية بفرسان</div>
           </div>
           <h1 class="hero-title">مغامرة مع الأرقام</h1>
-          <div class="grade-pill">الصف الثاني الابتدائي</div>
+          <div class="grade-pill">المستوى الثاني فصل براعم الطفولة</div>
         </header>
 
         <div class="home-body">
@@ -994,7 +994,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
           </div>
 
           <form class="start-form" id="startForm">
-            <label class="input-label" for="studentName">اسم الطالب/ة</label>
+            <label class="input-label" for="studentName">اسم الطفل/ة</label>
             <input
               id="studentName"
               class="name-input"
@@ -1025,7 +1025,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
         <div>
           <div class="quiz-meta">
             <span id="quizStudentLabel"></span>
-            <span id="quizCounter" class="ltr-num">1 / 15</span>
+            <span id="quizCounter" class="ltr-num">١ / ١٥</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
@@ -1061,19 +1061,19 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
 
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-val" id="scoreVal">0 / 15</div>
+            <div class="stat-val" id="scoreVal">٠ / ١٥</div>
             <div class="stat-lbl">الدرجة</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="percentVal">0%</div>
+            <div class="stat-val" id="percentVal">٠٪</div>
             <div class="stat-lbl">نسبة الإتقان</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="correctVal">0</div>
+            <div class="stat-val" id="correctVal">٠</div>
             <div class="stat-lbl">إجابات صحيحة</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" id="wrongVal">0</div>
+            <div class="stat-val" id="wrongVal">٠</div>
             <div class="stat-lbl">إجابات خاطئة</div>
           </div>
         </div>
@@ -1093,6 +1093,8 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
   </div>
 
   <script>
+const arNum = value => String(value).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]).replace(/%/g,'٪');
+
     (function () {
       'use strict';
 
@@ -1339,7 +1341,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
   container.replaceChildren();
   let offset=0;
   const tiles=Array.from({length:5},(_,i)=>{
-    const t=document.createElement('span');t.className='flip-tile';t.textContent=values[i];container.append(t);return t;
+    const t=document.createElement('span');t.className='flip-tile';t.textContent=arNum(values[i]);container.append(t);return t;
   });
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   setInterval(()=>{
@@ -1347,7 +1349,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
     offset=(offset+5)%values.length;
     tiles.forEach((t,i)=>{
       t.style.animation='none';void t.offsetWidth;t.style.animation='tileTurn .8s ease-in-out both';
-      setTimeout(()=>{t.textContent=values[(offset+i)%values.length]},400);
+      setTimeout(()=>{t.textContent=arNum(values[(offset+i)%values.length])},400);
     });
   },2600);
 }
@@ -1384,10 +1386,10 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         const q = QUESTIONS[state.currentIndex];
         document.querySelector(".question-body").dataset.kind=q.type;
         const total = QUESTIONS.length;
-        document.getElementById('quizStudentLabel').textContent = 'الطالب: ' + state.studentName;
-        document.getElementById('quizCounter').textContent = (state.currentIndex + 1) + ' / ' + total;
+        document.getElementById('quizStudentLabel').textContent = 'الطفل/ة: ' + state.studentName;
+        document.getElementById('quizCounter').textContent = arNum((state.currentIndex + 1) + ' / ' + total);
         document.getElementById('progressFill').style.width = (((state.currentIndex + 1) / total) * 100) + '%';
-        document.getElementById('questionPrompt').textContent = q.prompt;
+        document.getElementById('questionPrompt').textContent = arNum(q.prompt);
         document.getElementById('quizError').textContent = '';
 
         const stage = document.getElementById('visualStage');
@@ -1407,13 +1409,13 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
           }
           stage.innerHTML = sHtml;
         } else if (q.stageText) {
-          stage.innerHTML = '<div class="math-ltr">' + q.stageText + '</div>';
+          stage.innerHTML = '<div class="math-ltr">' + arNum(q.stageText) + '</div>';
         } else if (q.train) {
           const cars = q.train;
           let tHtml = '<div class="train-row"><svg class="train-engine" viewBox="0 0 64 60" aria-hidden="true"><rect x="4" y="25" width="52" height="23" rx="5" fill="#557D92"/><rect x="29" y="10" width="27" height="33" rx="5" fill="#557D92"/><rect x="35" y="15" width="15" height="13" rx="3" fill="#E1EDF3"/><rect x="9" y="13" width="10" height="13" rx="2" fill="#365667"/><path d="M4 42L0 49H14V42Z" fill="#365667"/><circle cx="16" cy="49" r="7" fill="#1F2F3A"/><circle cx="45" cy="49" r="7" fill="#1F2F3A"/><circle cx="16" cy="49" r="2" fill="#E1EDF3"/><circle cx="45" cy="49" r="2" fill="#E1EDF3"/></svg>';
           cars.forEach(function (item) {
             const cls = item === '؟' ? 'train-car missing' : 'train-car';
-            tHtml += '<div class="' + cls + '">' + item + '</div>';
+            tHtml += '<div class="' + cls + '">' + arNum(item) + '</div>';
           });
           tHtml += '</div>';
           stage.innerHTML = tHtml;
@@ -1433,7 +1435,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
           for (let i = 0; i < 4; i++) {
             sHtml += starSvg(36);
           }
-          sHtml += '</div><div class="math-ltr">6 − 2 = ؟</div></div>';
+          sHtml += '</div><div class="math-ltr">٦ − ٢ = ؟</div></div>';
           stage.innerHTML = sHtml;
         } else if (q.type === 'apple_groups' || q.type === 'balloon_match' || q.type === 'order') {
           stage.style.display = 'none';
@@ -1451,7 +1453,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'option-card' + (savedAnswer === opt.value ? ' selected' : '');
-            btn.innerHTML = '<span class="option-label' + (/^[0-9]+$/.test(opt.label) ? ' numeric-answer ltr-num' : '') + '">' + opt.label + '</span>';
+            btn.innerHTML = '<span class="option-label' + (/^[0-9]+$/.test(opt.label) ? ' numeric-answer ltr-num' : '') + '">' + arNum(opt.label) + '</span>';
             btn.addEventListener('click', function () {
               state.answers[q.id] = opt.value;
               saveState();
@@ -1504,8 +1506,8 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
             const slot = document.createElement('button');
             slot.type = 'button';
             slot.className = 'order-slot' + (currentOrder[i] ? ' filled' : '');
-            slot.textContent = currentOrder[i] || '—';
-            slot.setAttribute('aria-label', 'الخانة ' + (i + 1));
+            slot.textContent = arNum(currentOrder[i] || '—');
+            slot.setAttribute('aria-label', 'الخانة ' + arNum(i + 1));
             slot.addEventListener('click', function () {
               if (currentOrder[i] !== null) {
                 currentOrder[i] = null;
@@ -1523,7 +1525,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'order-chip';
-            chip.textContent = num;
+            chip.textContent = arNum(num);
             chip.disabled = currentOrder.indexOf(num) !== -1;
             chip.addEventListener('click', function () {
               const emptyIdx = currentOrder.indexOf(null);
@@ -1635,15 +1637,15 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         line(88,188,1112,188,'#D9E4E8',1.5);
         label('شهادة إتمام',600,246,50,400,ink,870);
         line(542,287,658,287,gold,2);
-        label('تُمنح هذه الشهادة للطالب أو الطالبة',600,325,32,400,muted,980);
+        label('تُمنح هذه الشهادة للطفل أو الطفلة',600,325,32,400,muted,980);
         label(state.studentName,600,390,52,400,ink,995,'inherit');
         line(335,433,865,433,'#DBCEAC',1.6);
         label('لإتمام اختبار «مغامرة مع الأرقام»',600,475,34,400,ink,1000);
-        label('الصف الثاني الابتدائي',600,521,29,400,muted,900);
+        label('المستوى الثاني فصل براعم الطفولة',600,521,29,400,muted,900);
         const today=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
         [{x:920,title:'الدرجة',value:score+' / 15'},{x:600,title:'نسبة الإتقان',value:percent+'%'},{x:280,title:'التاريخ',value:today}].forEach(m=>{
           label(m.title,m.x,577,26,400,muted,275);
-          label(m.value,m.x,620,32,400,ink,275,'ltr');
+          label(arNum(m.value),m.x,620,32,400,ink,275,'ltr');
         });
         line(90,666,1110,666,'#D9E4E8',1.5);
         [{x:920,role:'معلمة الفصل',name:'إلهام عقيلي'},{x:600,role:'مديرة الروضة',name:'فاطمة عقيلي'},{x:280,role:'وكيلة الروضة',name:'آمنه مساوى'}].forEach(p=>{
@@ -1673,17 +1675,17 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
           if (ok) correctCount++;
           const row = document.createElement('div');
           row.className = 'review-item ' + (ok ? 'ok' : 'bad');
-          row.innerHTML = '<span>س' + (idx + 1) + ': ' + q.prompt + '</span><span>' + (ok ? 'صحيح' : 'يحتاج مراجعة') + '</span>';
+          row.innerHTML = '<span>س' + arNum(idx + 1) + ': ' + arNum(q.prompt) + '</span><span>' + (ok ? 'صحيح' : 'يحتاج مراجعة') + '</span>';
           reviewPanel.appendChild(row);
         });
 
         const total = QUESTIONS.length;
         const percent = Math.round((correctCount / total) * 100);
-        document.getElementById('resultStudentName').textContent = 'الطالب / الطالبة: ' + state.studentName;
-        document.getElementById('scoreVal').textContent = correctCount + ' / ' + total;
-        document.getElementById('percentVal').textContent = percent + '%';
-        document.getElementById('correctVal').textContent = String(correctCount);
-        document.getElementById('wrongVal').textContent = String(total - correctCount);
+        document.getElementById('resultStudentName').textContent = 'الطفل/ة: ' + state.studentName;
+        document.getElementById('scoreVal').textContent = arNum(correctCount + ' / ' + total);
+        document.getElementById('percentVal').textContent = arNum(percent + '%');
+        document.getElementById('correctVal').textContent = arNum(correctCount);
+        document.getElementById('wrongVal').textContent = arNum(total - correctCount);
 
         if (document.fonts) { document.fonts.ready.then(function(){ drawCertificateCanvas(correctCount, percent); }); } else { drawCertificateCanvas(correctCount, percent); }
         showScreen('resultScreen');
@@ -1721,7 +1723,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         e.preventDefault();
         const val = document.getElementById('studentName').value.trim();
         if (!val) {
-          document.getElementById('nameError').textContent = 'يرجى إدخال اسم الطالب/ة.';
+          document.getElementById('nameError').textContent = 'يرجى إدخال اسم الطفل/ة.';
           return;
         }
         document.getElementById('nameError').textContent = '';
@@ -1756,7 +1758,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
         } else {
           const unanswered = QUESTIONS.filter(function (item) { return !isAnswered(item); });
           if (unanswered.length > 0) {
-            document.getElementById('quizError').textContent = 'يرجى الإجابة عن جميع الأسئلة الـ 15 قبل إنهاء الاختبار.';
+            document.getElementById('quizError').textContent = 'يرجى الإجابة عن جميع الأسئلة الـ ١٥ قبل إنهاء الاختبار.';
             return;
           }
           state.finished = true;
