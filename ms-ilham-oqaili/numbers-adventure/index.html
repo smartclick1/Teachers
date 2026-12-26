@@ -1529,71 +1529,102 @@
 
       function drawCertificateCanvas(score, percent) {
         const canvas = document.getElementById('certificateCanvas');
+        canvas.width = 1800;
+        canvas.height = 1125;
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.strokeStyle = '#557D92';
-        ctx.lineWidth = 10;
-        ctx.strokeRect(24, 24, w - 48, h - 48);
-
-        ctx.strokeStyle = '#F5E6BB';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(40, 40, w - 80, h - 80);
-
-        ctx.fillStyle = '#365667';
-        ctx.textAlign = 'center';
-        ctx.font = '800 44px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('شهادة إتمام', w / 2, 130);
-
-        ctx.fillStyle = '#536874';
-        ctx.font = '700 24px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('الروضة الأولى والثانية بفرسان', w / 2, 180);
-        ctx.font = '400 23px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('الإدارة العامة للتعليم بمنطقة جازان', w / 2, 210);
-
-        ctx.fillStyle = '#1F2F3A';
-        ctx.font = '700 26px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('تُمنح هذه الشهادة للطالب / الطالبة', w / 2, 245);
-
-        ctx.fillStyle = '#557D92';
-        ctx.font = '800 48px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText(state.studentName, w / 2, 315, w - 150);
-
-        ctx.fillStyle = '#1F2F3A';
-        ctx.font = '700 26px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('تقديرًا لاجتياز اختبار «مغامرة مع الأرقام»', w / 2, 375);
-
-        const today = new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {day:'2-digit',month:'2-digit',year:'numeric'});
-        ctx.fillStyle = '#365667';
-        ctx.font = '800 26px Tajawal, LocalArabic, sans-serif';
-        ctx.fillText('الدرجة: \u2066' + score + ' / 15\u2069   |   النسبة: \u2066' + percent + '%\u2069   |   التاريخ: ' + today, w / 2, 445);
-
-        const yStaff = 620;
-        const cols = [
-          { role: 'معلمة الفصل', name: 'إلهام عقيلي', x: w * 0.8 },
-          { role: 'مديرة الروضة', name: 'فاطمة عقيلي', x: w * 0.5 },
-          { role: 'وكيلة الروضة', name: 'آمنه مساوى', x: w * 0.2 }
-        ];
-        cols.forEach(function (c) {
-          ctx.fillStyle = '#536874';
-          ctx.font = '700 20px Tajawal, LocalArabic, sans-serif';
-          ctx.fillText(c.role, c.x, yStaff - 28);
-          ctx.fillStyle = '#1F2F3A';
-          ctx.font = '800 24px Tajawal, LocalArabic, sans-serif';
-          ctx.fillText(c.name, c.x, yStaff + 8);
+        const w = 1200, h = 750;
+        ctx.scale(1.5, 1.5);
+        const ink = '#243E4C', blue = '#557D92', pale = '#E1EDF3', gold = '#C8A65F', muted = '#536874';
+        const arabic = 'LocalArabic, Tajawal, Arial, sans-serif';
+        function round(x,y,width,height,r,fill,stroke,lineWidth) {
+          ctx.beginPath();
+          ctx.moveTo(x+r,y); ctx.arcTo(x+width,y,x+width,y+height,r);
+          ctx.arcTo(x+width,y+height,x,y+height,r); ctx.arcTo(x,y+height,x,y,r);
+          ctx.arcTo(x,y,x+width,y,r); ctx.closePath();
+          if(fill){ctx.fillStyle=fill;ctx.fill();}
+          if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth||1;ctx.stroke();}
+        }
+        function label(value,x,y,size,weight,color,limit,dir) {
+          ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction=dir||'rtl';
+          ctx.fillStyle=color;ctx.font=weight+' '+size+'px '+arabic;
+          while(limit && ctx.measureText(value).width>limit && size>23){
+            size--;ctx.font=weight+' '+size+'px '+arabic;
+          }
+          ctx.fillText(value,x,y,limit||w);
+        }
+        function star(x,y,r,color) {
+          ctx.beginPath();
+          for(let i=0;i<10;i++){
+            const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*.45:r;
+            const xx=x+Math.cos(a)*rr, yy=y+Math.sin(a)*rr;
+            if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+          }
+          ctx.closePath();ctx.fillStyle=color;ctx.fill();
+        }
+        ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,w,h);
+        round(18,18,1164,714,22,'#FAFAF7',blue,3);
+        round(31,31,1138,688,15,'#FFFFFF','#D9C38F',1.5);
+        // Framing panels are restrained so the certificate remains readable on a phone.
+        ctx.save();
+        round(32,32,1136,686,14);
+        ctx.clip();
+        ctx.fillStyle='#EFF5F8';ctx.fillRect(32,32,1136,143);
+        ctx.fillStyle='#FAF5E7';ctx.fillRect(32,590,1136,128);
+        ctx.fillStyle=blue;ctx.fillRect(32,32,1136,7);
+        ctx.restore();
+        // Original ministry image, aligned to the upper-right.
+        round(942,59,194,100,12,'#FFFFFF','#D6E3EA',1);
+        label('المملكة العربية السعودية · وزارة التعليم',600,75,22,400,muted,620);
+        label('الإدارة العامة للتعليم بمنطقة جازان',600,108,25,700,ink,620);
+        label('الروضة الأولى والثانية بفرسان',600,143,24,400,muted,620);
+        // Small number tiles using the same palette as the activity.
+        [1,2,3].forEach(function(n,i){
+          const x=76+i*57;
+          round(x,88-(i%2)*10,46,49,10,i===1?'#F5E6BB':pale);
+          label(String(n),x+23,112-(i%2)*10,25,700,blue,44,'ltr');
         });
-
+        star(255,79,10,gold);
+        label('شهادة إتمام',600,222,61,700,ink,740);
+        round(545,260,110,4,2,gold);
+        label('تُمنح هذه الشهادة للطالب / الطالبة',600,290,27,400,muted,950);
+        round(168,313,864,86,16,'#F2F7FA','#D6E3EA',1.5);
+        star(207,356,15,gold);star(993,356,15,gold);
+        label(state.studentName,600,357,52,700,ink,730,'inherit');
+        label('لإتمام اختبار مغامرة مع الأرقام',600,432,35,700,blue,990);
+        label('الصف الثاني الابتدائي',600,476,25,400,muted,900);
+        const today=new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'2-digit',month:'2-digit',year:'numeric'});
+        const metrics=[
+          {x:805,title:'الدرجة',value:score+' / 15'},
+          {x:475,title:'نسبة الإتقان',value:percent+'%'},
+          {x:145,title:'التاريخ',value:today}
+        ];
+        metrics.forEach(function(m){
+          round(m.x,511,250,65,12,pale);
+          label(m.title,m.x+125,527,19,400,muted,230);
+          label(m.value,m.x+125,553,28,700,ink,230,'ltr');
+        });
+        const staff=[
+          {role:'معلمة الفصل',name:'إلهام عقيلي',x:920},
+          {role:'مديرة الروضة',name:'فاطمة عقيلي',x:600},
+          {role:'وكيلة الروضة',name:'آمنه مساوى',x:280}
+        ];
+        staff.forEach(function(c){
+          label(c.role,c.x,622,23,400,muted,270);
+          label(c.name,c.x,662,30,700,ink,270);
+        });
+        [440,760].forEach(function(x){
+          round(x,618,1.5,65,0.75,'#DCCEA9');
+        });
+        star(67,675,11,gold);star(1133,675,11,gold);
         document.getElementById('downloadCertBtn').disabled = true;
         const img = new Image();
         img.onload = function () {
-          ctx.drawImage(img, w - 222, 61, 148, 148 * img.naturalHeight / img.naturalWidth);
+          const scale=Math.min(164/img.naturalWidth,82/img.naturalHeight);
+          const iw=img.naturalWidth*scale, ih=img.naturalHeight*scale;
+          ctx.drawImage(img,1039-iw/2,109-ih/2,iw,ih);
           document.getElementById('downloadCertBtn').disabled = false;
         };
+        img.onerror=function(){document.getElementById('downloadCertBtn').disabled=false;};
         img.src = MOE_LOGO_DATA_URI;
       }
 
