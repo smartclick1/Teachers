@@ -928,6 +928,11 @@ body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px
 .staff-grid .staff-box:not(:first-child) .staff-icon{width:26px;height:26px}
 .staff-grid .staff-box:not(:first-child) .staff-name{font-size:clamp(12px,3.6vw,15px)}
 .input-label,.name-input{text-align:center}
+
+/* Right-to-left number sequences */
+.numbers-strip,.train-row,.order-slots,.order-bank{direction:rtl}
+.math-ltr.sequence-rtl{direction:rtl;flex-direction:row;gap:clamp(12px,3vw,24px)}
+.sequence-rtl span{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -1147,7 +1152,7 @@ const arNum = value => String(value).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨�
           id: 4,
           type: 'choice',
           prompt: 'ما العدد الذي يأتي بعد 4؟',
-          stageText: '4 → ؟',
+          stageText: '4 ← ؟',
           options: [
             { value: '3', label: '3' },
             { value: '5', label: '5' },
@@ -1160,7 +1165,7 @@ const arNum = value => String(value).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨�
           id: 5,
           type: 'choice',
           prompt: 'ما العدد الذي يأتي قبل 9؟',
-          stageText: '؟ → 9',
+          stageText: '؟ ← 9',
           options: [
             { value: '7', label: '7' },
             { value: '8', label: '8' },
@@ -1409,7 +1414,7 @@ function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'
           }
           stage.innerHTML = sHtml;
         } else if (q.stageText) {
-          stage.innerHTML = '<div class="math-ltr">' + arNum(q.stageText) + '</div>';
+          stage.innerHTML = '<div class="math-ltr sequence-rtl" dir="rtl">' + arNum(q.stageText).split(' ').map(part => '<span dir="ltr">'+part+'</span>').join('') + '</div>';
         } else if (q.train) {
           const cars = q.train;
           let tHtml = '<div class="train-row"><svg class="train-engine" viewBox="0 0 64 60" aria-hidden="true"><rect x="4" y="25" width="52" height="23" rx="5" fill="#557D92"/><rect x="29" y="10" width="27" height="33" rx="5" fill="#557D92"/><rect x="35" y="15" width="15" height="13" rx="3" fill="#E1EDF3"/><rect x="9" y="13" width="10" height="13" rx="2" fill="#365667"/><path d="M4 42L0 49H14V42Z" fill="#365667"/><circle cx="16" cy="49" r="7" fill="#1F2F3A"/><circle cx="45" cy="49" r="7" fill="#1F2F3A"/><circle cx="16" cy="49" r="2" fill="#E1EDF3"/><circle cx="45" cy="49" r="2" fill="#E1EDF3"/></svg>';
