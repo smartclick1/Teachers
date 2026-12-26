@@ -863,7 +863,64 @@
     }
     @media(prefers-reduced-motion:reduce) { .certificate-canvas,.envelope-box,.envelope-flap {transition:none;} .bubble{display:none;} }
 
-  </style>
+  
+/* Child-friendly layout — all original questions and certificate retained */
+:root{--blue-calm:#258578;--blue-dark:#244f58;--sky-light:#e0f5ed;--bg-warm:#f4fbf7;--cream-yellow:#fff0bc;--lavender-soft:#dceefc;--border-soft:#cde4dd;--text-primary:#203b43;--text-secondary:#536c72}
+body{background:radial-gradient(circle at 8% 12%,#ffeab580 0 3px,transparent 4px),radial-gradient(circle at 80% 80%,#bce9d760 0 2px,transparent 3px),linear-gradient(145deg,#e9f7f2,#fff9eb);background-size:48px 48px,52px 52px,100% 100%}
+.app-shell{padding:9px 12px 5px;gap:8px}
+.home-header{background:linear-gradient(155deg,#e2f5ee,#fff3cc);gap:8px;padding:12px 12px 15px}
+.home-logo-wrap{background:#fff;border:0;box-shadow:none}
+.hero-title{font-size:clamp(27px,7.7vw,40px);color:#216c65}
+.home-body{padding:14px;gap:12px}
+.numbers-strip{max-width:440px;width:100%;margin:0 auto;gap:8px;perspective:700px}
+.numbers-strip .flip-tile{display:grid;place-items:center;aspect-ratio:1.08;border:1px solid #a9d9ce;border-radius:15px;background:#d5f1e9;color:#216c65;font-size:clamp(26px,7.3vw,37px);font-weight:800;box-shadow:0 4px 0 #b4ded3;backface-visibility:hidden}
+.numbers-strip .flip-tile:nth-child(2n){background:#ffedba;border-color:#ebd99d;color:#956316;box-shadow:0 4px 0 #ebd99d}
+.numbers-strip .flip-tile:nth-child(3n){background:#dceefa;border-color:#c0dcef;color:#39749b;box-shadow:0 4px 0 #c0dcef}
+.numbers-strip .flip-tile:nth-child(4n){background:#fce3dc;border-color:#f1cfc5;color:#ad6054;box-shadow:0 4px 0 #f1cfc5}
+.staff-box{background:#fff;border-radius:15px}.grade-pill{background:#fff8e3}
+#quizScreen{flex:1;margin:0 auto;gap:8px}
+#quizScreen .card{min-height:max(480px,calc(100dvh - 137px));flex:1;padding:12px clamp(10px,3.6vw,18px) 8px;gap:7px}
+#quizScreen .quiz-top-banner{background:#fff;box-shadow:0 3px 0 #dcece4}
+.question-body{flex:1 1 auto;justify-content:space-evenly;gap:clamp(9px,1.8dvh,18px);width:100%;min-width:0}
+.question-prompt{font-size:clamp(21px,5.8vw,30px);line-height:1.5}
+.visual-stage{min-height:clamp(110px,19dvh,164px);padding:8px;gap:5px;background:#f0faf6}
+#optionsContainer{width:100%;min-width:0}
+.options-grid{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.options-grid:has(> :nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.option-card{min-height:54px;border-radius:16px;box-shadow:0 3px 0 #dcece4;background:#fff}
+.option-card.selected{background:#ddf4e8;border-color:#258578;box-shadow:0 3px 0 #8ec6b7}
+.option-label{font-size:clamp(15px,4.2vw,20px)}
+.numeric-answer{font-size:clamp(21px,6vw,28px)}
+.math-ltr{font-size:clamp(32px,9vw,46px)}
+.apple-row,.balloon-row{gap:clamp(3px,1.1vw,7px);width:100%;justify-content:center}
+.apple-row svg,.balloon-row svg{width:clamp(38px,12.7vw,62px);height:auto;flex-shrink:0;max-width:18.5%}
+.apple-rows,.balloon-stage{width:100%;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:none}
+.visual-stage > svg,.visual-stage > div:not(.apple-rows):not(.balloon-stage) svg:not(.train-engine){width:clamp(42px,13vw,64px);height:auto}
+.compare-grid{grid-template-columns:1fr;grid-auto-rows:1fr;gap:7px}
+.compare-group{gap:0;width:100%;padding:4px 8px;background:#fff;border-radius:15px;min-height:106px;justify-content:center}
+.compare-group .apple-rows{display:flex;height:auto;min-height:clamp(78px,22vw,106px);justify-content:center;gap:0}
+.compare-group svg{width:clamp(37px,12vw,56px);height:auto;max-width:18.5%}
+.visual-stage:has(.compare-grid){padding:0;border:0;background:transparent;min-height:0}
+.options-grid.visual-choices,.options-grid.visual-choices:has(> :nth-child(3)){grid-template-columns:1fr;grid-auto-rows:1fr;gap:6px}
+.visual-choices .option-card{padding:4px 7px;gap:0}
+.apple-choices .option-card{min-height:106px}
+.apple-choices svg{width:clamp(37px,12vw,56px);height:auto}
+.balloon-choices .option-card{min-height:87px}
+.balloon-row svg{width:clamp(44px,13.5vw,62px);height:auto}
+.question-body[data-kind=order] #optionsContainer{flex:1;display:flex;align-items:stretch}
+.order-wrap{flex:1;justify-content:space-evenly;min-height:225px;gap:12px;padding:12px 8px;background:#f0faf6;border:1px solid var(--border-soft);border-radius:20px}
+.order-slots,.order-bank{width:100%;gap:10px}
+.order-slot,.order-chip{flex:1 1 0;max-width:118px;width:auto;height:clamp(65px,11dvh,102px);font-size:clamp(29px,8vw,40px);border-radius:18px}
+.order-chip{box-shadow:0 3px 0 #e5cf91;border-color:#e5d29a}
+.btn-reset-order{min-height:44px;font-size:16px}
+.nav-row{margin-top:4px;padding-top:9px}
+#quizError{min-height:0}
+#quizError:empty{display:none}
+@media(max-height:680px){.question-body{gap:8px}.visual-stage{min-height:105px}.question-prompt{font-size:21px}.order-wrap{min-height:210px}.compare-group .apple-rows{min-height:74px}}
+
+@keyframes tileTurn{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(90deg) scale(.94)}55%{transform:rotateY(-90deg) scale(.94)}100%{transform:rotateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.flip-tile{animation:none!important}}
+</style>
 </head>
 <body>
   <div class="bubbles-layer" id="bubblesLayer" aria-hidden="true"></div>
@@ -887,7 +944,7 @@
         </header>
 
         <div class="home-body">
-          <div class="numbers-strip" id="numbersStrip" aria-label="الأعداد من 1 إلى 10"></div>
+          <div class="numbers-strip" id="numbersStrip" aria-hidden="true"></div>
 
           <div class="staff-grid">
             <div class="staff-box">
@@ -1270,18 +1327,28 @@
           '</svg>';
       }
 
-      function renderNumbersStrip() {
-        const strip = document.getElementById('numbersStrip');
-        const colors = ['#557D92', '#3DA372', '#D98A3C', '#7A6FA6', '#3B7EA1'];
-        let html = '';
-        for (let n = 1; n <= 10; n++) {
-          const c = colors[(n - 1) % colors.length];
-          html += '<div class="num-chip"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">' +
-            '<text x="18" y="23" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="20" font-weight="800" fill="' + c + '">' + n + '</text>' +
-            '</svg></div>';
-        }
-        strip.innerHTML = html;
-      }
+      function animateFive(container,values,activeScreen){
+  container.replaceChildren();
+  let offset=0;
+  const tiles=Array.from({length:5},(_,i)=>{
+    const t=document.createElement('span');t.className='flip-tile';t.textContent=values[i];container.append(t);return t;
+  });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(()=>{
+    if(!document.getElementById(activeScreen).classList.contains('active')||document.hidden)return;
+    offset=(offset+5)%values.length;
+    tiles.forEach((t,i)=>{
+      t.style.animation='none';void t.offsetWidth;t.style.animation='tileTurn .8s ease-in-out both';
+      setTimeout(()=>{t.textContent=values[(offset+i)%values.length]},400);
+    });
+  },2600);
+}
+function renderNumbersStrip(){animateFive(document.getElementById('numbersStrip'),[1,2,3,4,5,6,7,8,9,10],'homeScreen');}
+
+      function renderBalloonRows(count,palette){
+ let html='<div class="balloon-stage">';
+ for(let i=0;i<count;i+=5){html+='<div class="balloon-row">';for(let j=i;j<Math.min(i+5,count);j++)html+=balloonSvg(palette[j%palette.length],52);html+='</div>';}return html+'</div>';
+}
 
       function renderAppleRows(count, size) {
         const rows = [];
@@ -1307,6 +1374,7 @@
 
       function renderQuestion() {
         const q = QUESTIONS[state.currentIndex];
+        document.querySelector(".question-body").dataset.kind=q.type;
         const total = QUESTIONS.length;
         document.getElementById('quizStudentLabel').textContent = 'الطالب: ' + state.studentName;
         document.getElementById('quizCounter').textContent = (state.currentIndex + 1) + ' / ' + total;
@@ -1323,11 +1391,7 @@
           stage.innerHTML = renderAppleRows(q.stageApples, 38);
         } else if (q.stageBalloons) {
           const palette = ['#E35D5B', '#557D92', '#E5A93C', '#3DA372', '#7A6FA6', '#4BA3C7', '#E07A5F'];
-          let bHtml = '';
-          for (let i = 0; i < q.stageBalloons; i++) {
-            bHtml += balloonSvg(palette[i % palette.length], 34);
-          }
-          stage.innerHTML = '<div class="balloon-stage">' + bHtml + '</div>';
+          stage.innerHTML = renderBalloonRows(q.stageBalloons,palette);
         } else if (q.stageStars) {
           let sHtml = '';
           for (let i = 0; i < q.stageStars; i++) {
@@ -1409,14 +1473,10 @@
           grid.className = 'options-grid visual-choices balloon-choices';
           const palette = ['#E35D5B', '#557D92', '#E5A93C', '#3DA372', '#7A6FA6'];
           q.groups.forEach(function (grp) {
-            let balloons = '';
-            for (let i = 0; i < grp.count; i++) {
-              balloons += balloonSvg(palette[i % palette.length], 36);
-            }
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'option-card' + (savedAnswer === grp.value ? ' selected' : '');
-            btn.innerHTML = '<div class="option-label">' + grp.title + '</div><div class="balloon-row">' + balloons + '</div>';
+            btn.innerHTML = '<div class="option-label">' + grp.title + '</div>' + renderBalloonRows(grp.count,palette);
             btn.addEventListener('click', function () {
               state.answers[q.id] = grp.value;
               saveState();
