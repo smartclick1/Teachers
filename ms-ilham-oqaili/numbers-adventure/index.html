@@ -1592,7 +1592,7 @@
         label(state.studentName,600,357,52,700,ink,730,'inherit');
         label('لإتمام اختبار مغامرة مع الأرقام',600,432,35,700,blue,990);
         label('الصف الثاني الابتدائي',600,476,25,400,muted,900);
-        const today=new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'2-digit',month:'2-digit',year:'numeric'});
+        const today=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
         const metrics=[
           {x:805,title:'الدرجة',value:score+' / 15'},
           {x:475,title:'نسبة الإتقان',value:percent+'%'},
