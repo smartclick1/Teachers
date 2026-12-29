@@ -863,6 +863,15 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
 @media(max-height:550px){#screen-play #playArenaBg>div:first-child{min-height:405px}#playArenaBg{overflow:visible;flex-basis:auto}}
 
 </style>
+<style>
+/* English Quest: compact participation counters, independent of the game. */
+#questParticipationStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;direction:rtl;width:100%}
+#questParticipationStats .eq-stat{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:7px 5px;border-radius:12px;background:#e9f0e5;border:1px solid #ceded0;color:#355a50}
+#questParticipationStats .eq-stat:last-child{background:#faf0d7;color:#715723;border-color:#e9dab7}
+#questParticipationStats .eq-stat strong{font-size:clamp(18px,5vw,24px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#questParticipationStats .eq-stat span{font-size:clamp(10px,2.8vw,12px);font-weight:600;line-height:1.3;white-space:normal}
+@media(max-height:760px){#screen-home>div.relative.z-10{gap:clamp(8px,1.8dvh,14px);padding-block:10px}#screen-home .home-student-panel{gap:10px!important}#questParticipationStats .eq-stat{padding:6px 4px}}
+</style>
 </head>
 <body class="bg-cream text-navy antialiased selection:bg-gold/40">
 
@@ -988,6 +997,11 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
           <span class="opacity-60">|</span>
           <span>ابدئي المغامرة</span>
         </button>
+        <div id="questParticipationStats" aria-label="إحصائيات المشاركات" aria-live="polite">
+          <div class="eq-stat"><strong id="questStartedCount">—</strong><span>بدأن الاختبار</span></div>
+          <div class="eq-stat"><strong id="questCompletedCount">—</strong><span>أتممن الاختبار</span></div>
+        </div>
+
       </div>
     </div>
 
@@ -1314,6 +1328,84 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
       muted: false,
     };
 
+    // Anonymous counters: only a random participation ID and event reach Google.
+    const questCounters = (() => {
+      const endpoint = 'https://script.google.com/macros/s/AKfycbzz-XCrTdj-96JhuZ5X9uoLRJWMQHS8yPustSRC_iVqIu31aLriQP83AIrsx1kJhLB9_g/exec';
+      const prefix = 'eq-participation-v1:';
+      const memory = new Map();
+      let running = false, again = false;
+      function read(key) {
+        try { const value = localStorage.getItem(key); if (value) return JSON.parse(value); } catch (_) {}
+        return memory.get(key);
+      }
+      function write(key, value) {
+        memory.set(key, value);
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+      }
+      function keys() {
+        const all = new Set(memory.keys());
+        try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(prefix)) all.add(k); } } catch (_) {}
+        return Array.from(all);
+      }
+      function keyFor(name) {
+        const normalized = name.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+        return prefix + encodeURIComponent(normalized);
+      }
+      function randomId() { return Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join(''); }
+      function display(data) {
+        if (!data || !data.ok || !Number.isSafeInteger(data.started) || !Number.isSafeInteger(data.completed) || data.started < data.completed || data.completed < 0) throw new Error('Invalid counters');
+        document.getElementById('questStartedCount').textContent = data.started.toLocaleString('ar-SA');
+        document.getElementById('questCompletedCount').textContent = data.completed.toLocaleString('ar-SA');
+      }
+      async function request(body) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(endpoint, {method:body ? 'POST':'GET', ...(body ? {body:JSON.stringify(body),headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true}:{}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+          if (!response.ok) throw new Error('Counters unavailable');
+          const data = await response.json();
+          display(data);
+        } finally { clearTimeout(timer); }
+      }
+      async function sync() {
+        if (running) { again = true; return; }
+        running = true;
+        try {
+          do {
+            again = false;
+            let sent = false;
+            for (const key of keys()) {
+              const record = read(key);
+              if (!record || !/^[a-f0-9]{32}$/.test(record.id) || record.desired <= record.ack) continue;
+              const target = record.desired;
+              await request({id:record.id,event:target === 2 ? 'complete':'start'});
+              const latest = read(key);
+              if (latest && latest.id === record.id) write(key,{...latest,ack:Math.max(latest.ack,target)});
+              sent = true;
+            }
+            if (!sent && document.getElementById('screen-home').classList.contains('active')) await request();
+          } while (again);
+        } catch (_) { /* Keep unacknowledged events for the next online/visibility retry. Never block play. */ }
+        finally { running = false; if (again) { again = false; setTimeout(sync, 1000); } }
+      }
+      function record(name, completed) {
+        if (!name || !name.trim()) return;
+        try {
+          const key = keyFor(name);
+          let item = read(key);
+          if (!item || !/^[a-f0-9]{32}$/.test(item.id)) item = {id:randomId(),desired:0,ack:0};
+          item.desired = Math.max(item.desired,completed ? 2 : 1);
+          write(key,item);
+          void sync();
+        } catch (_) {}
+      }
+      window.addEventListener('online',sync);
+      window.addEventListener('pageshow',sync);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden) void sync();});
+      setInterval(()=>{if(!document.hidden) void sync();},45000);
+      return {record,sync};
+    })();
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1456,6 +1548,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
         window.questHeaderObserver.observe(header);
       }
       updateHUD();
+      if (name === 'home') void questCounters.sync();
       if (name === 'map') renderMap();
       if (name === 'play') renderQuestion();
       if (name === 'final') renderResults();
@@ -1498,6 +1591,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
       state.character = 'explorer';
       state.studentName = nameVal;
       state.studentClass = classEl.value.trim() || 'رابع';
+      questCounters.record(state.studentName,false);
       saveState();
       showScreen('map');
     }
@@ -1693,6 +1787,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
     }
 
     function openFinalCelebration() {
+      if (QUESTIONS.every(q=>Boolean(state.answers[q.id]))) questCounters.record(state.studentName,true);
       launchConfetti(42);
       sfxKey();
       showScreen('final');
@@ -1754,6 +1849,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
       const keepName = state.studentName;
       const keepClass = state.studentClass;
       const keepChar = state.character;
+      questCounters.record(keepName,false);
       state = {
         screen: 'map',
         studentName: keepName,
@@ -1854,6 +1950,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
     window.addEventListener('resize',()=>document.documentElement.style.setProperty('--header-h',document.getElementById('gameTopHeader').offsetHeight+'px'));
     function initQuest() {
       loadState();
+      void questCounters.sync();
       document.getElementById('studentNameInput').value = state.studentName || '';
       document.getElementById('studentClassInput').value = state.studentClass || '';
       document.getElementById('soundOnIcon').classList.toggle('hidden', state.muted);
