@@ -765,6 +765,104 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
 #screen-final #resultsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-height:660px){#playArenaBg.grammar-question #questionSceneCard{gap:6px;padding:8px}#playArenaBg.grammar-question #questionText{font-size:clamp(17px,5vw,22px)}#choicesContainer.four-choices button.world-object{height:clamp(54px,10dvh,72px)}}
 </style>
+<style>
+/* Home: distribute the open vertical space between the four main groups. */
+#screen-home.active{overflow-y:auto}
+#screen-home>div.relative.z-10{
+  justify-content:center;flex:1 0 auto;min-height:0;
+  gap:clamp(14px,3dvh,29px);
+  padding-block:clamp(20px,4dvh,43px);
+}
+#screen-home>div.relative.z-10>div{flex-shrink:0}
+#screen-home>div.relative.z-10>div.home-debaj-card{padding-block:clamp(15px,2.8dvh,24px)!important}
+#screen-home .home-title-group{gap:clamp(7px,1.5dvh,13px);margin:0}
+#screen-home .home-staff-cards>div{padding:clamp(10px,1.8dvh,16px) 10px;min-height:55px}
+#screen-home .home-student-panel{padding:clamp(14px,2.4dvh,21px)!important;gap:clamp(14px,2.4dvh,22px)!important}
+#screen-home .home-student-panel .grid{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:10px}
+#screen-home .home-student-panel label{margin-bottom:8px}
+#screen-home .home-student-panel input{height:clamp(48px,8dvh,60px);padding:12px 10px;font-size:16px}
+#screen-home .home-student-panel .btn-3d{min-height:48px;padding:12px 8px}
+@media(max-height:760px){
+  #screen-home>div.relative.z-10{gap:clamp(9px,2.4dvh,17px);padding-block:clamp(9px,2.7dvh,22px)}
+  #screen-home>div.relative.z-10>div.home-debaj-card{padding-block:12px!important}
+  #screen-home .home-title-group{gap:6px}
+  #screen-home .home-staff-cards>div{padding:8px 9px;min-height:48px}
+  #screen-home .home-student-panel{padding:12px!important;gap:12px!important}
+  #screen-home .home-student-panel input{height:48px}
+}
+@media(max-height:610px){
+  #screen-home>div.relative.z-10{gap:8px;padding-block:8px}
+  #screen-home>div.relative.z-10>div.home-debaj-card{padding-block:9px!important}
+  #screen-home .home-student-panel{padding:9px!important;gap:9px!important}
+  #screen-home .home-student-panel input{height:44px}
+}
+
+/* Game: content-sized prompts, using the remaining arena for interactive props. */
+#screen-play.active{overflow-y:auto}
+#playArenaBg{--arena-reserve:calc(100dvh - var(--header-h,100px));padding-block:10px;min-height:0}
+#screen-play #playArenaBg>div:first-child,
+#screen-play #playArenaBg.word-question>div:first-child,
+#screen-play #playArenaBg.grammar-question>div:first-child{
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  gap:clamp(8px,1.35dvh,14px);
+  align-items:stretch;
+}
+#playArenaBg #questionSceneCard{
+  height:auto;min-height:0;max-height:none;align-self:start;
+  padding:clamp(12px,2dvh,20px) 14px;
+  gap:9px;overflow:visible;
+}
+#playArenaBg.grammar-question #questionSceneCard,#playArenaBg.word-question #questionSceneCard{
+  height:auto;min-height:0;max-height:none;align-self:start;
+  padding:clamp(14px,2.4dvh,23px) 13px;gap:8px;
+}
+#playArenaBg #questionText{line-height:1.32;max-width:100%;overflow-wrap:break-word}
+#playArenaBg.grammar-question #playInstruction,#playArenaBg.word-question #playInstruction{font-size:clamp(14px,4.2vw,19px)}
+#playArenaBg.grammar-question #questionText{font-size:clamp(20px,5.6vw,26px)}
+#playArenaBg.reading-question #questionImageBox{flex:none;height:clamp(85px,20dvh,182px);max-height:none;max-width:240px}
+#playArenaBg.reading-question #questionImageBox.source-small{height:clamp(85px,17dvh,150px);max-height:none;max-width:205px}
+#choicesContainer{align-self:stretch;align-content:space-evenly;row-gap:10px;padding-block:2px 8px;min-height:0}
+#choicesContainer .world-action{align-self:center;min-height:28px}
+#choicesContainer button.world-object{height:clamp(90px,calc(var(--arena-reserve)*.28),172px);max-width:150px}
+#choicesContainer:not(.four-choices).world-gate{max-width:320px;gap:12px 24px}
+#choicesContainer:not(.four-choices) button.object-gate{width:min(100%,115px);max-width:115px;height:clamp(108px,calc(var(--arena-reserve)*.32),188px)}
+#choicesContainer:not(.four-choices) button.object-balloon{max-width:124px;height:clamp(102px,calc(var(--arena-reserve)*.31),178px)}
+#choicesContainer:not(.four-choices) button.object-stone{height:clamp(76px,calc(var(--arena-reserve)*.22),132px)}
+#choicesContainer:not(.four-choices) button.object-chest{height:clamp(80px,calc(var(--arena-reserve)*.24),140px)}
+#choicesContainer:not(.four-choices) button.object-shield{height:clamp(100px,calc(var(--arena-reserve)*.29),162px)}
+/* Two-by-two options: use the real aspect ratio of each object, not flat doors. */
+#choicesContainer.four-choices{
+  grid-template-columns:repeat(2,minmax(0,1fr));max-width:320px;
+  grid-template-rows:auto repeat(2,minmax(0,auto));
+  gap:clamp(8px,1.5dvh,15px) 18px;
+  align-content:space-evenly;
+  --prop-h:clamp(72px,calc((var(--arena-reserve) - 260px)/2),124px);
+}
+#choicesContainer.four-choices button.world-object{height:var(--prop-h);max-width:140px;min-height:0;width:100%;font-size:clamp(14px,4.3vw,19px)}
+#choicesContainer.four-choices button.object-gate{max-width:108px;width:min(100%,108px);height:clamp(82px,calc((var(--arena-reserve) - 245px)/2),142px)}
+#choicesContainer.four-choices .object-gate .object-art{border-radius:50% 50% 6px 6px / 35% 35% 6px 6px}
+#choicesContainer.four-choices .object-gate .gate-planks{top:30%;height:4px;box-shadow:none}
+#choicesContainer.four-choices .object-gate .gate-planks:after{content:"";position:absolute;top:calc(var(--prop-h)*.45);left:0;right:0;height:4px;background:#754d32}
+#choicesContainer.four-choices .object-gate .gate-knob{top:72%;right:8px}
+#choicesContainer.four-choices button.object-stone{height:clamp(60px,calc((var(--arena-reserve) - 280px)/2),108px)}
+#choicesContainer.four-choices button.object-balloon{max-width:100px;height:var(--prop-h)}
+#choicesContainer.four-choices button.object-chest{height:clamp(65px,calc((var(--arena-reserve) - 270px)/2),110px)}
+#choicesContainer.four-choices button.object-shield{max-width:122px;height:var(--prop-h)}
+#choicesContainer.four-choices .object-answer{max-width:100%;padding-inline:5px;overflow-wrap:normal;word-break:normal}
+#choicesContainer .object-answer{word-break:normal;overflow-wrap:break-word}
+#choicesContainer.four-choices.world-balloon{row-gap:12px;padding-bottom:12px}
+@media(max-height:680px){
+  #screen-play #playArenaBg>div:first-child,#screen-play #playArenaBg.word-question>div:first-child,#screen-play #playArenaBg.grammar-question>div:first-child{gap:7px}
+  #playArenaBg #questionSceneCard,#playArenaBg.grammar-question #questionSceneCard,#playArenaBg.word-question #questionSceneCard{padding:10px 10px;gap:5px}
+  #playArenaBg.grammar-question #questionText{font-size:clamp(18px,5vw,23px)}
+  #playArenaBg.reading-question #questionImageBox,#playArenaBg.reading-question #questionImageBox.source-small{height:clamp(77px,17dvh,115px)}
+  #choicesContainer .world-action{min-height:24px}
+  #choicesContainer.four-choices{gap:7px 13px;--prop-h:clamp(63px,calc((var(--arena-reserve) - 241px)/2),112px)}
+  #choicesContainer.four-choices button.object-gate{width:min(100%,91px);max-width:91px;height:clamp(75px,calc((var(--arena-reserve) - 232px)/2),123px)}
+}
+@media(max-height:550px){#screen-play #playArenaBg>div:first-child{min-height:405px}#playArenaBg{overflow:visible;flex-basis:auto}}
+
+</style>
 </head>
 <body class="bg-cream text-navy antialiased selection:bg-gold/40">
 
@@ -841,7 +939,7 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
       </div>
 
       <!-- Teacher & Principal Cards (One Row) -->
-      <div class="grid grid-cols-2 gap-2.5 w-full max-w-lg">
+      <div class="home-staff-cards grid grid-cols-2 gap-2.5 w-full max-w-lg">
         <div class="bg-cream/95 rounded-2xl px-3 py-2 shadow-sm border border-navy/10 flex items-center gap-2">
           <div class="w-8 h-8 rounded-full bg-forest/25 flex items-center justify-center shrink-0 text-navy">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -868,8 +966,8 @@ html:has(#screen-home.active),body:has(#screen-home.active){background:#d7ebdc}
         </div>
       </div>
 
-      <!-- Student Input & Character Selection Panel -->
-      <div class="bg-cream/95 rounded-3xl p-3.5 sm:p-4 shadow-lg border-2 border-navy/10 w-full max-w-lg flex flex-col gap-3">
+      <!-- Student Input Panel -->
+      <div class="home-student-panel bg-cream/95 rounded-3xl p-3.5 sm:p-4 shadow-lg border-2 border-navy/10 w-full max-w-lg flex flex-col gap-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div class="sm:col-span-2">
             <label for="studentNameInput" class="block text-xs font-bold text-navy mb-1">اسم الطالبة</label>
